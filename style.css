@@ -1,0 +1,183 @@
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff8fa3;
+    --bg-color: #ffe5ec;
+    --text-color: #800f2f;
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Hearts Animation */
+.background-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.6);
+    display: inline-block;
+    height: 30px;
+    margin: 0 10px;
+    top: 0;
+    transform: rotate(-45deg);
+    width: 30px;
+    animation: float 6s linear infinite;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    height: 30px;
+    position: absolute;
+    width: 30px;
+}
+
+.heart:before {
+    top: -15px;
+    left: 0;
+}
+
+.heart:after {
+    left: 15px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0.5) rotate(-45deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2) rotate(-45deg);
+        opacity: 0;
+    }
+}
+
+/* Glassmorphism Card */
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    padding: 3rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    max-width: 90vw;
+    width: 500px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-color);
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cute-gif {
+    border-radius: 15px;
+    max-width: 250px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.yes-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.yes-btn:hover {
+    background-color: #d0003e;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+}
+
+.no-btn {
+    background-color: white;
+    color: var(--text-color);
+}
+
+.no-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Hidden Message */
+.hidden {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+
+#message {
+    margin-top: 2rem;
+}
+
+#message h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+}
+
+#message p {
+    color: var(--text-color);
+    font-size: 1.2rem;
+}
